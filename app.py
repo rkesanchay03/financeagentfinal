@@ -728,6 +728,8 @@ if "rag_chunks" not in st.session_state:
     st.session_state.rag_chunks = 0
 if "rag_backend_active" not in st.session_state:
     st.session_state.rag_backend_active = False
+if "uploader_key" not in st.session_state:
+    st.session_state.uploader_key = 0
 
 
 # ─────────────────────────────────────────────────────────────
@@ -1041,13 +1043,14 @@ if st.session_state.rag_store or st.session_state.rag_backend_active:
             st.session_state.rag_filename = None
             st.session_state.rag_chunks = 0
             st.session_state.rag_backend_active = False
+            st.session_state.uploader_key += 1
             st.rerun()
 
 # Circular "+" button attachment box — absolutely positioned inside left chat bar margin
 uploaded_file = st.file_uploader(
     "Attach Financial PDF or TXT...",
     type=["pdf", "txt"],
-    key="chat_rag_attachment",
+    key=f"chat_rag_attachment_{st.session_state.uploader_key}",
     label_visibility="collapsed"
 )
 
@@ -1151,8 +1154,27 @@ if prompt:
                         prompt, top_k=5, filters=active_filters
                     )
                     rag_resp = answer_rag_with_citations(prompt, results, confidence, refused)
-                    response = rag_resp.answer
-                    citations_out = [c.model_dump() for c in rag_resp.citations]
+                    if rag_resp.refused:
+                        intent = classify_intent(prompt, st.session_state.stock_context)
+                        citations_out = []
+                        if intent == "new_report":
+                            data = generate_report(prompt)
+                            if isinstance(data, tuple):
+                                response, ticker, metrics = data
+                                st.session_state.stock_context = response
+                                st.session_state.current_ticker = ticker
+                                st.session_state.current_metrics = metrics
+                                chart_ticker = ticker
+                                chart_metrics = metrics
+                            else:
+                                response = data
+                        elif intent == "follow_up" and st.session_state.stock_context:
+                            response = generate_follow_up_answer(prompt, st.session_state.stock_context)
+                        else:
+                            response = answer_general_question(prompt)
+                    else:
+                        response = rag_resp.answer
+                        citations_out = [c.model_dump() for c in rag_resp.citations]
                 else:
                     intent = classify_intent(prompt, st.session_state.stock_context)
 
