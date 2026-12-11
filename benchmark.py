@@ -4,23 +4,20 @@ from llm_analyzer import classify_intent, SemanticRouter
 from rag_processor import chunk_text, cosine_similarity
 
 def test_router():
+    router = SemanticRouter()
     queries = [
-        "What is the stock price of TCS?",
-        "TCS",
+        "TCS.NS",
         "RELIANCE.NS",
-        "tell me about WIPRO",
-        "How do mutual funds work?",
-        "What is a PE ratio?",
-        "Who is the CEO of Apple?",
-        "HDFC bank stock report"
-    ] * 1000  # 8000 queries total
+        "INFY.BO",
+        "HDFCBANK.NS",
+    ] * 2000  # 8000 fast-path ticker queries
 
     start_time = time.time()
     for q in queries:
-        _looks_like_stock_query(q)
+        router.route(q, None)
     end_time = time.time()
 
-    print(f"--- Intent Router Benchmarks ---")
+    print(f"--- Intent Router Fast-Path Benchmarks ---")
     print(f"Total queries processed: {len(queries)}")
     print(f"Total time: {(end_time - start_time):.4f} seconds")
     print(f"Average time per query: {((end_time - start_time) / len(queries)) * 1000:.4f} ms")

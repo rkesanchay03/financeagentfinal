@@ -1,0 +1,2088 @@
+{
+  "pipeline": "step2_hybrid_rerank_tables_filters",
+  "retrieval": {
+    "total_questions": 100,
+    "per_doc_recall_at_5": 0.54,
+    "per_doc_merged_recall_at_5": 0.68,
+    "corpus_recall_at_5": 0.54,
+    "corpus_merged_recall_at_5": 0.68,
+    "by_category": {
+      "exact_entity_or_code": {
+        "count": 23,
+        "per_doc_recall_at_5": 0.6957,
+        "per_doc_merged_recall_at_5": 0.8261,
+        "corpus_recall_at_5": 0.6957,
+        "corpus_merged_recall_at_5": 0.8261
+      },
+      "multi_detail": {
+        "count": 10,
+        "per_doc_recall_at_5": 0.2,
+        "per_doc_merged_recall_at_5": 0.5,
+        "corpus_recall_at_5": 0.2,
+        "corpus_merged_recall_at_5": 0.5
+      },
+      "narrative": {
+        "count": 20,
+        "per_doc_recall_at_5": 0.6,
+        "per_doc_merged_recall_at_5": 0.75,
+        "corpus_recall_at_5": 0.6,
+        "corpus_merged_recall_at_5": 0.75
+      },
+      "table_numeric": {
+        "count": 47,
+        "per_doc_recall_at_5": 0.5106,
+        "per_doc_merged_recall_at_5": 0.617,
+        "corpus_recall_at_5": 0.5106,
+        "corpus_merged_recall_at_5": 0.617
+      }
+    },
+    "by_company": {
+      "Bharti Airtel": {
+        "count": 25,
+        "per_doc_recall_at_5": 0.52,
+        "per_doc_merged_recall_at_5": 0.76,
+        "corpus_recall_at_5": 0.52,
+        "corpus_merged_recall_at_5": 0.76
+      },
+      "HDFC Bank": {
+        "count": 25,
+        "per_doc_recall_at_5": 0.48,
+        "per_doc_merged_recall_at_5": 0.52,
+        "corpus_recall_at_5": 0.48,
+        "corpus_merged_recall_at_5": 0.52
+      },
+      "Infosys": {
+        "count": 25,
+        "per_doc_recall_at_5": 0.72,
+        "per_doc_merged_recall_at_5": 0.84,
+        "corpus_recall_at_5": 0.72,
+        "corpus_merged_recall_at_5": 0.84
+      },
+      "Reliance Industries": {
+        "count": 25,
+        "per_doc_recall_at_5": 0.44,
+        "per_doc_merged_recall_at_5": 0.6,
+        "corpus_recall_at_5": 0.44,
+        "corpus_merged_recall_at_5": 0.6
+      }
+    },
+    "records": [
+      {
+        "id": "RIL_001",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 8.0036,
+        "refused": false,
+        "top_pages": [
+          5,
+          93,
+          100,
+          131,
+          3
+        ]
+      },
+      {
+        "id": "RIL_002",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.5966,
+        "refused": false,
+        "top_pages": [
+          5,
+          126,
+          142,
+          141,
+          102
+        ]
+      },
+      {
+        "id": "RIL_003",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 4.4896,
+        "refused": false,
+        "top_pages": [
+          4,
+          40,
+          5,
+          22,
+          116
+        ]
+      },
+      {
+        "id": "RIL_004",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 2.8969,
+        "refused": false,
+        "top_pages": [
+          136,
+          117,
+          137,
+          113,
+          5
+        ]
+      },
+      {
+        "id": "RIL_005",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.3878,
+        "refused": false,
+        "top_pages": [
+          5,
+          5,
+          91,
+          102,
+          93
+        ]
+      },
+      {
+        "id": "RIL_006",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.7496,
+        "refused": false,
+        "top_pages": [
+          6,
+          6,
+          40,
+          6,
+          30
+        ]
+      },
+      {
+        "id": "RIL_007",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.6768,
+        "refused": false,
+        "top_pages": [
+          8,
+          8,
+          8,
+          20,
+          8
+        ]
+      },
+      {
+        "id": "RIL_008",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.6304,
+        "refused": false,
+        "top_pages": [
+          40,
+          9,
+          8,
+          10,
+          22
+        ]
+      },
+      {
+        "id": "RIL_009",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.3435,
+        "refused": false,
+        "top_pages": [
+          11,
+          18,
+          18,
+          19,
+          19
+        ]
+      },
+      {
+        "id": "RIL_010",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 7.4185,
+        "refused": false,
+        "top_pages": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      {
+        "id": "RIL_011",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.4509,
+        "refused": false,
+        "top_pages": [
+          12,
+          12,
+          82,
+          8,
+          8
+        ]
+      },
+      {
+        "id": "RIL_012",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 6.0788,
+        "refused": false,
+        "top_pages": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ]
+      },
+      {
+        "id": "RIL_013",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.7941,
+        "refused": false,
+        "top_pages": [
+          19,
+          17,
+          41,
+          14,
+          14
+        ]
+      },
+      {
+        "id": "RIL_014",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.968,
+        "refused": false,
+        "top_pages": [
+          15,
+          15,
+          41,
+          21,
+          15
+        ]
+      },
+      {
+        "id": "RIL_015",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 3.0395,
+        "refused": false,
+        "top_pages": [
+          15,
+          19,
+          105,
+          15,
+          19
+        ]
+      },
+      {
+        "id": "RIL_016",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 7.9415,
+        "refused": false,
+        "top_pages": [
+          20,
+          20,
+          20,
+          20,
+          19
+        ]
+      },
+      {
+        "id": "RIL_017",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.6704,
+        "refused": false,
+        "top_pages": [
+          25,
+          92,
+          57,
+          25,
+          144
+        ]
+      },
+      {
+        "id": "RIL_018",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.8532,
+        "refused": false,
+        "top_pages": [
+          35,
+          28,
+          22,
+          103,
+          93
+        ]
+      },
+      {
+        "id": "RIL_019",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 4.585,
+        "refused": false,
+        "top_pages": [
+          50,
+          52,
+          51,
+          56,
+          53
+        ]
+      },
+      {
+        "id": "RIL_020",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 6.1501,
+        "refused": false,
+        "top_pages": [
+          60,
+          50,
+          102,
+          130,
+          88
+        ]
+      },
+      {
+        "id": "RIL_021",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 5.5187,
+        "refused": false,
+        "top_pages": [
+          60,
+          112,
+          73,
+          40,
+          102
+        ]
+      },
+      {
+        "id": "RIL_022",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 0,
+        "confidence": 5.8087,
+        "refused": false,
+        "top_pages": [
+          75,
+          60,
+          77,
+          69,
+          72
+        ]
+      },
+      {
+        "id": "RIL_023",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 7.9636,
+        "refused": false,
+        "top_pages": [
+          59,
+          101,
+          71,
+          65,
+          62
+        ]
+      },
+      {
+        "id": "RIL_024",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 6.0231,
+        "refused": false,
+        "top_pages": [
+          60,
+          102,
+          60,
+          102,
+          50
+        ]
+      },
+      {
+        "id": "RIL_025",
+        "company": "Reliance Industries",
+        "doc_filename": "RIL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 3.5339,
+        "refused": false,
+        "top_pages": [
+          52,
+          28,
+          53,
+          86,
+          83
+        ]
+      },
+      {
+        "id": "AIRTEL_001",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.2732,
+        "refused": false,
+        "top_pages": [
+          114,
+          124,
+          4,
+          4,
+          114
+        ]
+      },
+      {
+        "id": "AIRTEL_002",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.0656,
+        "refused": false,
+        "top_pages": [
+          5,
+          48,
+          124,
+          64,
+          114
+        ]
+      },
+      {
+        "id": "AIRTEL_003",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.2766,
+        "refused": false,
+        "top_pages": [
+          8,
+          90,
+          8,
+          78,
+          90
+        ]
+      },
+      {
+        "id": "AIRTEL_004",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 7.5269,
+        "refused": false,
+        "top_pages": [
+          9,
+          10,
+          92,
+          44,
+          90
+        ]
+      },
+      {
+        "id": "AIRTEL_005",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.8923,
+        "refused": false,
+        "top_pages": [
+          79,
+          9,
+          185,
+          253,
+          166
+        ]
+      },
+      {
+        "id": "AIRTEL_006",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.7797,
+        "refused": false,
+        "top_pages": [
+          90,
+          90,
+          90,
+          11,
+          45
+        ]
+      },
+      {
+        "id": "AIRTEL_007",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 8.1404,
+        "refused": false,
+        "top_pages": [
+          14,
+          142,
+          13,
+          150,
+          131
+        ]
+      },
+      {
+        "id": "AIRTEL_008",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 2.8857,
+        "refused": false,
+        "top_pages": [
+          2,
+          90,
+          2,
+          235,
+          44
+        ]
+      },
+      {
+        "id": "AIRTEL_009",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.8019,
+        "refused": false,
+        "top_pages": [
+          90,
+          30,
+          90,
+          30,
+          95
+        ]
+      },
+      {
+        "id": "AIRTEL_010",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 1.847,
+        "refused": true,
+        "top_pages": [
+          90,
+          30,
+          90,
+          46,
+          91
+        ]
+      },
+      {
+        "id": "AIRTEL_011",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.0605,
+        "refused": false,
+        "top_pages": [
+          30,
+          2,
+          46,
+          2,
+          159
+        ]
+      },
+      {
+        "id": "AIRTEL_012",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 3.3451,
+        "refused": false,
+        "top_pages": [
+          31,
+          91,
+          91,
+          91,
+          91
+        ]
+      },
+      {
+        "id": "AIRTEL_013",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.4454,
+        "refused": false,
+        "top_pages": [
+          40,
+          40,
+          95,
+          95,
+          251
+        ]
+      },
+      {
+        "id": "AIRTEL_014",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.7384,
+        "refused": false,
+        "top_pages": [
+          51,
+          94,
+          94,
+          51,
+          94
+        ]
+      },
+      {
+        "id": "AIRTEL_015",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 7.4908,
+        "refused": false,
+        "top_pages": [
+          52,
+          81,
+          62,
+          52,
+          28
+        ]
+      },
+      {
+        "id": "AIRTEL_016",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.3828,
+        "refused": false,
+        "top_pages": [
+          53,
+          10,
+          53,
+          29,
+          81
+        ]
+      },
+      {
+        "id": "AIRTEL_017",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.8199,
+        "refused": false,
+        "top_pages": [
+          53,
+          53,
+          79,
+          46,
+          126
+        ]
+      },
+      {
+        "id": "AIRTEL_018",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 1.2396,
+        "refused": true,
+        "top_pages": [
+          53,
+          53,
+          124,
+          70,
+          79
+        ]
+      },
+      {
+        "id": "AIRTEL_019",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.2494,
+        "refused": false,
+        "top_pages": [
+          70,
+          117,
+          124,
+          70,
+          70
+        ]
+      },
+      {
+        "id": "AIRTEL_020",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 4.0453,
+        "refused": false,
+        "top_pages": [
+          109,
+          110,
+          109,
+          72,
+          71
+        ]
+      },
+      {
+        "id": "AIRTEL_021",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 2.4487,
+        "refused": false,
+        "top_pages": [
+          110,
+          117,
+          117,
+          110,
+          146
+        ]
+      },
+      {
+        "id": "AIRTEL_022",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.8707,
+        "refused": false,
+        "top_pages": [
+          110,
+          110,
+          110,
+          71,
+          67
+        ]
+      },
+      {
+        "id": "AIRTEL_023",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 1.5291,
+        "refused": true,
+        "top_pages": [
+          53,
+          79,
+          70,
+          94,
+          94
+        ]
+      },
+      {
+        "id": "AIRTEL_024",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.4546,
+        "refused": false,
+        "top_pages": [
+          30,
+          90,
+          30,
+          10,
+          212
+        ]
+      },
+      {
+        "id": "AIRTEL_025",
+        "company": "Bharti Airtel",
+        "doc_filename": "AIRTEL_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.7668,
+        "refused": false,
+        "top_pages": [
+          78,
+          9,
+          28,
+          95,
+          28
+        ]
+      },
+      {
+        "id": "HDFC_001",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.7439,
+        "refused": false,
+        "top_pages": [
+          112,
+          6,
+          272,
+          575,
+          556
+        ]
+      },
+      {
+        "id": "HDFC_002",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 3.0242,
+        "refused": false,
+        "top_pages": [
+          12,
+          49,
+          47,
+          240,
+          15
+        ]
+      },
+      {
+        "id": "HDFC_003",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 4.3461,
+        "refused": false,
+        "top_pages": [
+          12,
+          232,
+          249,
+          116,
+          46
+        ]
+      },
+      {
+        "id": "HDFC_004",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 6.5632,
+        "refused": false,
+        "top_pages": [
+          447,
+          453,
+          363,
+          206,
+          325
+        ]
+      },
+      {
+        "id": "HDFC_005",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 4.7965,
+        "refused": false,
+        "top_pages": [
+          15,
+          341,
+          479,
+          211,
+          238
+        ]
+      },
+      {
+        "id": "HDFC_006",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.8952,
+        "refused": false,
+        "top_pages": [
+          16,
+          16,
+          76,
+          217,
+          34
+        ]
+      },
+      {
+        "id": "HDFC_007",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 4.0162,
+        "refused": false,
+        "top_pages": [
+          193,
+          47,
+          543,
+          52,
+          8
+        ]
+      },
+      {
+        "id": "HDFC_008",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 3.4959,
+        "refused": false,
+        "top_pages": [
+          192,
+          18,
+          175,
+          179,
+          187
+        ]
+      },
+      {
+        "id": "HDFC_009",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.0543,
+        "refused": false,
+        "top_pages": [
+          21,
+          13,
+          25,
+          25,
+          28
+        ]
+      },
+      {
+        "id": "HDFC_010",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.3187,
+        "refused": false,
+        "top_pages": [
+          38,
+          341,
+          362,
+          422,
+          238
+        ]
+      },
+      {
+        "id": "HDFC_011",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.6094,
+        "refused": false,
+        "top_pages": [
+          38,
+          38,
+          8,
+          15,
+          5
+        ]
+      },
+      {
+        "id": "HDFC_012",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 7.8045,
+        "refused": false,
+        "top_pages": [
+          40,
+          3,
+          86,
+          216,
+          46
+        ]
+      },
+      {
+        "id": "HDFC_013",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.9268,
+        "refused": false,
+        "top_pages": [
+          213,
+          221,
+          506,
+          42,
+          249
+        ]
+      },
+      {
+        "id": "HDFC_014",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.6489,
+        "refused": false,
+        "top_pages": [
+          51,
+          241,
+          38,
+          241,
+          203
+        ]
+      },
+      {
+        "id": "HDFC_015",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.9638,
+        "refused": false,
+        "top_pages": [
+          51,
+          51,
+          49,
+          241,
+          81
+        ]
+      },
+      {
+        "id": "HDFC_016",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.4166,
+        "refused": false,
+        "top_pages": [
+          60,
+          64,
+          84,
+          60,
+          64
+        ]
+      },
+      {
+        "id": "HDFC_017",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 5.4949,
+        "refused": false,
+        "top_pages": [
+          211,
+          81,
+          54,
+          34,
+          537
+        ]
+      },
+      {
+        "id": "HDFC_018",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.6713,
+        "refused": false,
+        "top_pages": [
+          232,
+          100,
+          232,
+          93,
+          233
+        ]
+      },
+      {
+        "id": "HDFC_019",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 5.1316,
+        "refused": false,
+        "top_pages": [
+          112,
+          558,
+          562,
+          125,
+          112
+        ]
+      },
+      {
+        "id": "HDFC_020",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 6.2675,
+        "refused": false,
+        "top_pages": [
+          272,
+          226,
+          266,
+          206,
+          456
+        ]
+      },
+      {
+        "id": "HDFC_021",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 4.3636,
+        "refused": false,
+        "top_pages": [
+          6,
+          57,
+          200,
+          13,
+          71
+        ]
+      },
+      {
+        "id": "HDFC_022",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 0,
+        "confidence": 2.438,
+        "refused": false,
+        "top_pages": [
+          14,
+          203,
+          18,
+          189,
+          38
+        ]
+      },
+      {
+        "id": "HDFC_023",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.1506,
+        "refused": false,
+        "top_pages": [
+          31,
+          32,
+          31,
+          294,
+          253
+        ]
+      },
+      {
+        "id": "HDFC_024",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 4.3335,
+        "refused": false,
+        "top_pages": [
+          18,
+          147,
+          240,
+          77,
+          154
+        ]
+      },
+      {
+        "id": "HDFC_025",
+        "company": "HDFC Bank",
+        "doc_filename": "HDFCBANK_AR_2025.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.1519,
+        "refused": false,
+        "top_pages": [
+          120,
+          558,
+          116,
+          555,
+          562
+        ]
+      },
+      {
+        "id": "INFY_001",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.2245,
+        "refused": false,
+        "top_pages": [
+          10,
+          44,
+          44,
+          44,
+          61
+        ]
+      },
+      {
+        "id": "INFY_002",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 7.0769,
+        "refused": false,
+        "top_pages": [
+          11,
+          79,
+          69,
+          70,
+          288
+        ]
+      },
+      {
+        "id": "INFY_003",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.8397,
+        "refused": false,
+        "top_pages": [
+          376,
+          12,
+          359,
+          376,
+          12
+        ]
+      },
+      {
+        "id": "INFY_004",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.2361,
+        "refused": false,
+        "top_pages": [
+          13,
+          118,
+          13,
+          12,
+          118
+        ]
+      },
+      {
+        "id": "INFY_005",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 0,
+        "confidence": 4.8397,
+        "refused": false,
+        "top_pages": [
+          351,
+          113,
+          100,
+          194,
+          118
+        ]
+      },
+      {
+        "id": "INFY_006",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 8.6438,
+        "refused": false,
+        "top_pages": [
+          5,
+          5,
+          19,
+          5,
+          143
+        ]
+      },
+      {
+        "id": "INFY_007",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 2.9086,
+        "refused": false,
+        "top_pages": [
+          27,
+          82,
+          34,
+          26,
+          27
+        ]
+      },
+      {
+        "id": "INFY_008",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 5.1315,
+        "refused": false,
+        "top_pages": [
+          26,
+          28,
+          17,
+          183,
+          28
+        ]
+      },
+      {
+        "id": "INFY_009",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 5.3889,
+        "refused": false,
+        "top_pages": [
+          87,
+          29,
+          87,
+          29,
+          29
+        ]
+      },
+      {
+        "id": "INFY_010",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.9193,
+        "refused": false,
+        "top_pages": [
+          29,
+          29,
+          27,
+          320,
+          29
+        ]
+      },
+      {
+        "id": "INFY_011",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.9358,
+        "refused": false,
+        "top_pages": [
+          31,
+          10,
+          29,
+          9,
+          30
+        ]
+      },
+      {
+        "id": "INFY_012",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.8395,
+        "refused": false,
+        "top_pages": [
+          11,
+          335,
+          36,
+          36,
+          11
+        ]
+      },
+      {
+        "id": "INFY_013",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.565,
+        "refused": false,
+        "top_pages": [
+          40,
+          31,
+          19,
+          11,
+          4
+        ]
+      },
+      {
+        "id": "INFY_014",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.4361,
+        "refused": false,
+        "top_pages": [
+          51,
+          348,
+          265,
+          48,
+          47
+        ]
+      },
+      {
+        "id": "INFY_015",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.6803,
+        "refused": false,
+        "top_pages": [
+          70,
+          10,
+          17,
+          71,
+          90
+        ]
+      },
+      {
+        "id": "INFY_016",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.3538,
+        "refused": false,
+        "top_pages": [
+          79,
+          79,
+          81,
+          82,
+          79
+        ]
+      },
+      {
+        "id": "INFY_017",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 0,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 0,
+        "page_hit": 1,
+        "confidence": 5.3971,
+        "refused": false,
+        "top_pages": [
+          79,
+          288,
+          34,
+          210,
+          257
+        ]
+      },
+      {
+        "id": "INFY_018",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 2.3505,
+        "refused": false,
+        "top_pages": [
+          79,
+          79,
+          301,
+          300,
+          81
+        ]
+      },
+      {
+        "id": "INFY_019",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.5265,
+        "refused": false,
+        "top_pages": [
+          79,
+          331,
+          324,
+          251,
+          39
+        ]
+      },
+      {
+        "id": "INFY_020",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 4.9278,
+        "refused": false,
+        "top_pages": [
+          80,
+          80,
+          257,
+          337,
+          210
+        ]
+      },
+      {
+        "id": "INFY_021",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.4751,
+        "refused": false,
+        "top_pages": [
+          80,
+          79,
+          78,
+          210,
+          34
+        ]
+      },
+      {
+        "id": "INFY_022",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "table_numeric",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.7977,
+        "refused": false,
+        "top_pages": [
+          251,
+          330,
+          80,
+          80,
+          251
+        ]
+      },
+      {
+        "id": "INFY_023",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "narrative",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 5.1345,
+        "refused": false,
+        "top_pages": [
+          90,
+          45,
+          90,
+          11,
+          90
+        ]
+      },
+      {
+        "id": "INFY_024",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "multi_detail",
+        "per_doc_recall_at_5": 0,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 0,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 6.5194,
+        "refused": false,
+        "top_pages": [
+          110,
+          110,
+          112,
+          43,
+          108
+        ]
+      },
+      {
+        "id": "INFY_025",
+        "company": "Infosys",
+        "doc_filename": "INFY_AR_2026.pdf",
+        "category": "exact_entity_or_code",
+        "per_doc_recall_at_5": 1,
+        "per_doc_merged_recall_at_5": 1,
+        "corpus_recall_at_5": 1,
+        "corpus_merged_recall_at_5": 1,
+        "page_hit": 1,
+        "confidence": 3.6836,
+        "refused": false,
+        "top_pages": [
+          43,
+          130,
+          119,
+          142,
+          165
+        ]
+      }
+    ],
+    "page_recall_at_5": 0.86,
+    "total_search_seconds": 129.98,
+    "false_refusal_rate": 0.03
+  },
+  "unanswerable_refusal": {
+    "total": 10,
+    "refused": 6,
+    "refusal_rate": 0.6
+  },
+  "faithfulness": {
+    "scored_count": 0,
+    "failed_count": 0,
+    "mean_faithfulness": 0.0,
+    "by_category": {},
+    "by_company": {},
+    "scores": {}
+  }
+}

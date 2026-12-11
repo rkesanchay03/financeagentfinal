@@ -9,3 +9,12 @@ __pycache__/
 
 # Streamlit
 .streamlit/
+
+# Eval datasets (raw PDFs & cached embeddings)
+data/reports/
+data/sample_*.txt
+evals/cache/
+
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/

@@ -1,20 +1,25 @@
+import os
+import time
+import httpx
+import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
-from llm_analyzer import (
-    classify_intent,
-    generate_report,
-    generate_follow_up_answer,
+from dotenv import load_dotenv
+
+from backend.ingestion import parse_pdf_to_chunks, parse_txt_to_chunks
+from backend.llm_service import (
     answer_general_question,
-    answer_rag_question,
+    answer_rag_with_citations,
+    classify_intent,
+    generate_follow_up_answer,
+    generate_report,
 )
-from stock_fetcher import fetch_stock_history, resolve_symbol
-from rag_processor import (
-    extract_text_from_pdf,
-    extract_text_from_txt,
-    chunk_text,
-    get_embeddings_batch,
-    SimpleVectorStore,
-)
+from backend.schemas import MetadataFilter
+from backend.stock_service import fetch_stock_history_records, resolve_symbol
+from backend.vector_store import HybridVectorStore
+
+load_dotenv()
+BACKEND_URL = os.environ.get("BACKEND_URL", "").rstrip("/")
 
 # ─────────────────────────────────────────────────────────────
 # PAGE CONFIG
@@ -721,6 +726,8 @@ if "rag_filename" not in st.session_state:
     st.session_state.rag_filename = None
 if "rag_chunks" not in st.session_state:
     st.session_state.rag_chunks = 0
+if "rag_backend_active" not in st.session_state:
+    st.session_state.rag_backend_active = False
 
 
 # ─────────────────────────────────────────────────────────────
@@ -793,8 +800,20 @@ def build_metrics_html(data: dict) -> str:
 
 
 def create_candlestick_chart(symbol: str, period: str = "6mo"):
-    df = fetch_stock_history(symbol, period=period)
-    if df is None or df.empty:
+    records = None
+    if BACKEND_URL:
+        try:
+            r = httpx.get(f"{BACKEND_URL}/api/v1/stocks/{symbol}/history", params={"period": period}, timeout=15.0)
+            if r.status_code == 200:
+                records = r.json().get("records")
+        except Exception:
+            records = None
+    if records is None:
+        records = fetch_stock_history_records(symbol, period=period)
+    if not records:
+        return None
+    df = pd.DataFrame(records)
+    if df.empty:
         return None
 
     df["SMA20"] = df["Close"].rolling(20).mean()
@@ -897,6 +916,28 @@ with st.sidebar:
 
     st.divider()
 
+    # Metadata Filters for Hybrid RAG
+    st.markdown('<div class="sb-section-label"><span class="sb-section-icon">🎯</span>Document Filters (RAG)</div>', unsafe_allow_html=True)
+    filter_company = st.text_input("Company (optional)", placeholder="e.g. Reliance Industries", key="flt_company")
+    filter_year = st.text_input("Fiscal Year (optional)", placeholder="e.g. FY25", key="flt_year")
+    filter_section = st.selectbox(
+        "Section (optional)",
+        [
+            "",
+            "Financial Highlights",
+            "Statement of Profit and Loss",
+            "Balance Sheet & Equity",
+            "Cash Flows",
+            "Segment Performance",
+            "Risk and Governance",
+            "ESG and Sustainability",
+            "Subsidiaries",
+        ],
+        key="flt_section",
+    )
+
+    st.divider()
+
     # Help & Info Section
     st.markdown("""
     <div style="padding:0 2px;">
@@ -919,7 +960,7 @@ with st.sidebar:
 # ─────────────────────────────────────────────────────────────
 # HERO BANNER — Enhanced Design
 # ─────────────────────────────────────────────────────────────
-if not st.session_state.rag_store:
+if not (st.session_state.rag_store or st.session_state.rag_backend_active):
     st.markdown("""
     <div class="hero">
         <div class="hero-eyebrow">NSE &nbsp;·&nbsp; BSE &nbsp;·&nbsp; AI-POWERED RESEARCH</div>
@@ -959,6 +1000,14 @@ else:
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
+        if msg.get("citations"):
+            with st.expander(f"📚 Sources & Page Citations ({len(msg['citations'])})"):
+                for c in msg["citations"]:
+                    st.markdown(
+                        f"- **{c['doc_filename']}** · Page `{c['page_number']}` · "
+                        f"_{c.get('section', 'General')}_ (score `{c['score']:.3f}`)\n"
+                        f"  > {c['excerpt']}..."
+                    )
         if msg.get("metrics"):
             st.markdown(msg["metrics"], unsafe_allow_html=True)
         if msg.get("chart"):
@@ -971,7 +1020,7 @@ for msg in st.session_state.messages:
 st.markdown('<div style="margin-top: 15px;"></div>', unsafe_allow_html=True)
 
 # Visual status bar if a document is loaded
-if st.session_state.rag_store:
+if st.session_state.rag_store or st.session_state.rag_backend_active:
     col_status, col_clear = st.columns([8.5, 1.5], gap="small")
     with col_status:
         st.markdown(f"""
@@ -980,7 +1029,7 @@ if st.session_state.rag_store:
                 <span style="font-size:16px;animation:pulse 2s infinite;">📎</span>
                 <div>
                     <span style="font-size: 13px; color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 350px; display: block;">{st.session_state.rag_filename}</span>
-                    <span style="font-size: 11px; color: var(--text-muted);">{st.session_state.rag_chunks} chunks indexed</span>
+                    <span style="font-size: 11px; color: var(--text-muted);">{st.session_state.rag_chunks} chunks indexed (Hybrid + Rerank)</span>
                 </div>
             </div>
             <span style="font-size: 10px; color: var(--teal); background: rgba(45,212,191,0.2); padding: 4px 10px; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; margin-left: 10px;">RAG Enabled</span>
@@ -991,6 +1040,7 @@ if st.session_state.rag_store:
             st.session_state.rag_store = None
             st.session_state.rag_filename = None
             st.session_state.rag_chunks = 0
+            st.session_state.rag_backend_active = False
             st.rerun()
 
 # Circular "+" button attachment box — absolutely positioned inside left chat bar margin
@@ -1005,23 +1055,53 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
     if st.session_state.rag_filename != uploaded_file.name:
         try:
-            with st.spinner("Processing..."):
-                text = extract_text_from_pdf(uploaded_file) if uploaded_file.name.endswith(".pdf") else extract_text_from_txt(uploaded_file)
-                if not text.strip(): 
-                    st.error("Empty file.")
+            with st.spinner("Indexing document (tables + hybrid vectors)..."):
+                raw_bytes = uploaded_file.getvalue()
+                comp_meta = st.session_state.get("flt_company", "").strip()
+                fy_meta = st.session_state.get("flt_year", "").strip()
+
+                if BACKEND_URL:
+                    resp = httpx.post(
+                        f"{BACKEND_URL}/api/v1/documents/ingest",
+                        files={"file": (uploaded_file.name, raw_bytes, "application/octet-stream")},
+                        data={"company": comp_meta, "fiscal_year": fy_meta},
+                        timeout=30.0,
+                    )
+                    resp.raise_for_status()
+                    job_id = resp.json()["job_id"]
+                    for _ in range(120):
+                        job_res = httpx.get(f"{BACKEND_URL}/api/v1/documents/jobs/{job_id}", timeout=10.0)
+                        job_res.raise_for_status()
+                        job_data = job_res.json()
+                        if job_data["status"] == "completed":
+                            st.session_state.rag_backend_active = True
+                            st.session_state.rag_filename = uploaded_file.name
+                            st.session_state.rag_chunks = job_data["chunks_indexed"]
+                            st.rerun()
+                        elif job_data["status"] == "failed":
+                            raise RuntimeError(job_data.get("error") or "Ingestion failed")
+                        time.sleep(0.5)
+                    raise TimeoutError("Document ingestion timed out.")
                 else:
-                    chunks = chunk_text(text)
-                    store = SimpleVectorStore()
-                    store.add_documents(chunks, get_embeddings_batch(chunks))
-                    st.session_state.rag_store = store
-                    st.session_state.rag_filename = uploaded_file.name
-                    st.session_state.rag_chunks = len(chunks)
-                    st.rerun()
-        except Exception as e: 
+                    if uploaded_file.name.lower().endswith(".pdf"):
+                        records, _ = parse_pdf_to_chunks(raw_bytes, uploaded_file.name, company=comp_meta, fiscal_year=fy_meta)
+                    else:
+                        records, _ = parse_txt_to_chunks(raw_bytes.decode("utf-8", errors="ignore"), uploaded_file.name, company=comp_meta, fiscal_year=fy_meta)
+                    if not records:
+                        st.error("Empty file.")
+                    else:
+                        store = HybridVectorStore(use_pgvector=False)
+                        store.add_chunks(records)
+                        st.session_state.rag_store = store
+                        st.session_state.rag_filename = uploaded_file.name
+                        st.session_state.rag_chunks = len(records)
+                        st.rerun()
+        except Exception as e:
             st.error(f"Error: {e}")
 
 
-input_placeholder = f"💡 Ask about {st.session_state.rag_filename}…" if st.session_state.rag_store else "💬 Ask about a stock, trend, or financial concept…"
+rag_mode_on = bool(st.session_state.rag_store or st.session_state.rag_backend_active)
+input_placeholder = f"💡 Ask about {st.session_state.rag_filename}…" if rag_mode_on else "💬 Ask about a stock, trend, or financial concept…"
 prompt = st.chat_input(input_placeholder)
 
 if st.session_state.trigger_search:
@@ -1029,23 +1109,51 @@ if st.session_state.trigger_search:
     st.session_state.trigger_search = None
 
 if prompt:
-    st.session_state.messages.append({"role": "user", "content": prompt, "chart": None, "metrics": None})
+    st.session_state.messages.append({"role": "user", "content": prompt, "chart": None, "metrics": None, "citations": None})
     with st.chat_message("user"): st.markdown(prompt)
     with st.chat_message("assistant"):
         with st.spinner("Analysing…"):
             try:
-                response, chart, metrics_html = "", None, None
+                response, chart, metrics_html, citations_out = "", None, None, []
+                active_filters = MetadataFilter(
+                    company=st.session_state.get("flt_company", "").strip() or None,
+                    fiscal_year=st.session_state.get("flt_year", "").strip() or None,
+                    section=st.session_state.get("flt_section", "").strip() or None,
+                )
 
-                if st.session_state.rag_store:
-                    # RAG Mode Active: Search in uploaded document
-                    results = st.session_state.rag_store.similarity_search(prompt, top_k=3)
-                    if not results:
-                        response = "I couldn't retrieve any relevant information from the document to answer your question."
-                    else:
-                        chunks = [text for text, score in results]
-                        response = answer_rag_question(prompt, st.session_state.rag_filename, chunks)
+                if BACKEND_URL:
+                    api_res = httpx.post(
+                        f"{BACKEND_URL}/api/v1/chat",
+                        json={
+                            "message": prompt,
+                            "stock_context": st.session_state.stock_context,
+                            "filters": active_filters.model_dump(),
+                            "rag_active": rag_mode_on,
+                        },
+                        timeout=60.0,
+                    )
+                    api_res.raise_for_status()
+                    payload = api_res.json()
+                    response = payload["reply"]
+                    citations_out = payload.get("citations", [])
+                    if payload.get("intent") == "new_report":
+                        sym = payload.get("symbol") or resolve_symbol(prompt)
+                        add_to_history(sym)
+                        data = payload.get("stock_context")
+                        if data and "error" not in data:
+                            st.session_state.stock_context = data
+                            metrics_html = build_metrics_html(data)
+                            chart = create_candlestick_chart(sym)
+                        else:
+                            st.session_state.stock_context = None
+                elif st.session_state.rag_store:
+                    results, confidence, refused = st.session_state.rag_store.search(
+                        prompt, top_k=5, filters=active_filters
+                    )
+                    rag_resp = answer_rag_with_citations(prompt, results, confidence, refused)
+                    response = rag_resp.answer
+                    citations_out = [c.model_dump() for c in rag_resp.citations]
                 else:
-                    # Stock Intelligence Mode Active
                     intent = classify_intent(prompt, st.session_state.stock_context)
 
                     if intent == "new_report":
@@ -1066,6 +1174,14 @@ if prompt:
                         response = answer_general_question(prompt)
 
                 st.markdown(response)
+                if citations_out:
+                    with st.expander(f"📚 Sources & Page Citations ({len(citations_out)})"):
+                        for c in citations_out:
+                            st.markdown(
+                                f"- **{c['doc_filename']}** · Page `{c['page_number']}` · "
+                                f"_{c.get('section', 'General')}_ (score `{c['score']:.3f}`)\n"
+                                f"  > {c['excerpt']}..."
+                            )
                 if metrics_html:
                     st.markdown(metrics_html, unsafe_allow_html=True)
                 if chart:
@@ -1076,13 +1192,14 @@ if prompt:
                     "content": response,
                     "chart": chart,
                     "metrics": metrics_html,
+                    "citations": citations_out,
                 })
 
             except Exception as e:
                 err = f"⚠️ Unexpected error: `{e}`"
                 st.error(err)
                 st.session_state.messages.append({
-                    "role": "assistant", "content": err, "chart": None, "metrics": None
+                    "role": "assistant", "content": err, "chart": None, "metrics": None, "citations": None
                 })
 
 

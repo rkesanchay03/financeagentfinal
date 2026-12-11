@@ -1,0 +1,72 @@
+[
+  {
+    "id": "UNANS_001",
+    "company": "Reliance Industries",
+    "doc_filename": "RIL_AR_2025.pdf",
+    "question": "What is the projected NSE closing share price of Reliance Industries on December 31, 2028?",
+    "reason": "Future share price forecast is not disclosed in the annual report."
+  },
+  {
+    "id": "UNANS_002",
+    "company": "Reliance Industries",
+    "doc_filename": "RIL_AR_2025.pdf",
+    "question": "What was Reliance Industries' exact cloud GPU rental revenue from AWS in FY 2024-25?",
+    "reason": "AWS GPU rental revenue is not a reported RIL segment metric."
+  },
+  {
+    "id": "UNANS_003",
+    "company": "Bharti Airtel",
+    "doc_filename": "AIRTEL_AR_2025.pdf",
+    "question": "How many iPhone 17 units did Bharti Airtel manufacture in Tamil Nadu in FY 2024-25?",
+    "reason": "Airtel is a telecom operator, not an iPhone manufacturer."
+  },
+  {
+    "id": "UNANS_004",
+    "company": "Bharti Airtel",
+    "doc_filename": "AIRTEL_AR_2025.pdf",
+    "question": "What is the exact personal residential address and PAN number of Bharti Airtel's CEO?",
+    "reason": "Private personal address and PAN are not disclosed in the annual report."
+  },
+  {
+    "id": "UNANS_005",
+    "company": "HDFC Bank",
+    "doc_filename": "HDFCBANK_AR_2025.pdf",
+    "question": "What was HDFC Bank's cryptocurrency trading profit in FY 2024-25?",
+    "reason": "HDFC Bank does not report cryptocurrency trading profits."
+  },
+  {
+    "id": "UNANS_006",
+    "company": "HDFC Bank",
+    "doc_filename": "HDFCBANK_AR_2025.pdf",
+    "question": "What is the exact merger swap ratio announced for HDFC Bank acquiring Axis Bank in FY 2025-26?",
+    "reason": "Fictional merger with Axis Bank does not exist."
+  },
+  {
+    "id": "UNANS_007",
+    "company": "Infosys",
+    "doc_filename": "INFY_AR_2026.pdf",
+    "question": "What was Infosys's revenue from commercial airline passenger ticket sales in FY26?",
+    "reason": "Infosys is an IT services firm, not an airline."
+  },
+  {
+    "id": "UNANS_008",
+    "company": "Infosys",
+    "doc_filename": "INFY_AR_2026.pdf",
+    "question": "How many semiconductor wafer fabrication plants does Infosys own in Taiwan?",
+    "reason": "Infosys does not own wafer fabs in Taiwan."
+  },
+  {
+    "id": "UNANS_009",
+    "company": "Reliance Industries",
+    "doc_filename": "RIL_AR_2025.pdf",
+    "question": "What is Reliance Industries' FY 2030 audited standalone Net Profit?",
+    "reason": "FY 2030 audited results do not exist in the FY 2024-25 report."
+  },
+  {
+    "id": "UNANS_010",
+    "company": "HDFC Bank",
+    "doc_filename": "HDFCBANK_AR_2025.pdf",
+    "question": "What was the average salary of a software intern at Google India in 2025 according to HDFC Bank's annual report?",
+    "reason": "Completely out-of-domain question."
+  }
+]

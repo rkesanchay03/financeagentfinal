@@ -1,99 +1,106 @@
-# FinSight AI — Autonomous Equity & Document Intelligence Agent
+# FinSight AI — Equity & Document Intelligence Agent
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit)](https://finsightaii.streamlit.app/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/rkesanchay03/financeagentfinal)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-Flash%20%26%20Embeddings-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Google Gemini](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
 
-> **FinSight AI** is a dual-pipeline financial research assistant that bridges structured equity telemetry (NSE/BSE quotes, valuation ratios, consensus ratings) and unstructured qualitative corporate disclosures (annual filings, earnings transcripts) into a unified, hallucination-resistant analytical workspace.
+> **FinSight AI** is a Streamlit-based financial research assistant that unifies live NSE/BSE equity analysis (`yfinance` + Plotly candlesticks) with an **advanced Hybrid RAG** pipeline (PyMuPDF table extraction, BM25 + dense RRF, Cross-Encoder reranking, page-level citations, and low-confidence refusal) over corporate annual reports.
 
 ---
 
 ## 📌 Problem Statement
 
-Financial analysts and retail investors constantly face **"Tab Fatigue" & Data Fragmentation**:
-1. **Structured Data:** Stored in tabular silos (Yahoo Finance, Moneycontrol, broker terminals) for real-time price action, P/E multiples, and momentum metrics.
-2. **Unstructured Data:** Buried in static 100-to-500 page corporate PDF filings for qualitative risk factors, EBITDA disclosures, and management commentary.
+Equity research suffers from **data fragmentation**:
+1. **Structured Market Data** (live prices, P/E, ROE, 52-week ranges, analyst targets) lives on market terminals.
+2. **Unstructured Corporate Filings** (management commentary, risk frameworks, footnote tables) live inside 100–600 page PDF annual reports where naive `PyPDF` chunking mangles financial tables and dense-only search misses exact codes/numbers.
 
-Traditional AI agents fail in finance because general LLMs hallucinate financial metrics and introduce high latency by passing trivial ticker queries through expensive generative pipelines. 
-
-**FinSight AI solves this through architectural separation**:
-- An **on-demand telemetry pipeline** that injects deterministic JSON data into grounded prompts.
-- A **zero-dependency native RAG pipeline** to query corporate disclosures via local semantic vector search.
-- An **embedding-based Semantic Router** that classifies intent locally, bypassing LLM text generation for raw ticker queries.
+**FinSight AI** solves both in one interface with strict prompt grounding, deterministic ticker routing, and verifiable page-number citations.
 
 ---
 
-## 🏛 System Architecture & End-to-End Data Flow
+## 🏛 Architecture & Request Flow
 
 ```
-                                  ┌────────────────────────┐
-                                  │   User Interface (UI)  │
-                                  │         app.py         │
-                                  └───────────┬────────────┘
-                                              │
-                    ┌─────────────────────────┴─────────────────────────┐
-                    │                                                   │
-           [Document Uploaded]                                 [No Document Active]
-                    │                                                   │
-                    ▼                                                   ▼
-       ┌─────────────────────────┐                         ┌─────────────────────────┐
-       │   Document RAG Engine   │                         │  Semantic Intent Router │
-       │     rag_processor.py    │                         │     llm_analyzer.py     │
-       └────────────┬────────────┘                         └────────────┬────────────┘
-                    │                                                   │
-      ┌─────────────┴─────────────┐                 ┌───────────────────┼───────────────────┐
-      ▼                           ▼                 ▼                   ▼                   ▼
-┌───────────┐               ┌───────────┐    ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│ PyPDF     │               │ Cosine    │    │"new_report" │     │ "follow_up" │     │"general_..."│
-│ Sliding   │               │ Nearest   │    └──────┬──────┘     └──────┬──────┘     └──────┬──────┘
-│ Window    │               │ Neighbor  │           │                   │                   │
-│ Chunker   │               │ (top-k=3) │           ▼                   ▼                   │
-└─────┬─────┘               └─────┬─────┘    ┌─────────────┐     ┌─────────────┐            │
-      │                           │          │yfinance     │     │Read context │            │
-      ▼                           │          │Telemetry    │     │from RAM     │            │
-┌───────────┐                     │          │Fetch & Cache│     │session_state│            │
-│Gemini     │                     │          └──────┬──────┘     └──────┬──────┘            │
-│Embedding  │                     │                 │                   │                   │
-│Batch API  │                     │                 └─────────────┬─────┘                   │
-└─────┬─────┘                     │                               │                         │
-      │                           │                               ▼                         ▼
-      ▼                           │                 ┌─────────────────────────────────────────────┐
-┌───────────────────┐             │                 │        Google Gemini REST API Gateway       │
-│ SimpleVectorStore │             │                 │   (with automatic HTTP 503/429 fallback)    │
-│  (Session RAM)    │◄────────────┘                 └──────────────────────┬──────────────────────┘
-└───────────────────┘                                                      │
-                                                                           ▼
-                                                            ┌─────────────────────────────┐
-                                                            │ Markdown Report + Ratios    │
-                                                            │ Interactive Plotly Chart    │
-                                                            └─────────────────────────────┘
+                             ┌────────────────────────────┐
+                             │    Streamlit UI (app.py)   │
+                             └─────────────┬──────────────┘
+                                           │
+                 ┌─────────────────────────┴─────────────────────────┐
+                 │                                                   │
+         [PDF/TXT Uploaded]                                  [No Document Active]
+                 │                                                   │
+                 ▼                                                   ▼
+┌─────────────────────────────────┐                   ┌─────────────────────────────┐
+│    Hybrid RAG Engine            │                   │   Semantic Intent Router    │
+│    (backend/ingestion.py +      │                   │   (backend/llm_service.py)  │
+│     backend/vector_store.py)    │                   └──────────────┬──────────────┘
+├─────────────────────────────────┤                                  │
+│ 1. PyMuPDF + Markdown Tables    │              ┌───────────────────┼───────────────────┐
+│ 2. Metadata: company/year/page  │              ▼                   ▼                   ▼
+│ 3. BM25 + Dense (RRF, k=50)     │       ["new_report"]       ["follow_up"]      ["general_query"]
+│ 4. Cross-Encoder Rerank (top 5) │              │                   │                   │
+│ 5. Low-Confidence Refusal Gate  │              ▼                   ▼                   │
+└────────────────┬────────────────┘     ┌────────────────┐   ┌───────────────┐         │
+                 │                      │ yfinance +     │   │ Cached Stock  │         │
+                 │                      │ tenacity Retry │   │ Context (RAM) │         │
+                 │                      └────────┬───────┘   └───────┬───────┘         │
+                 │                               │                   │                   │
+                 └───────────────────────────────┴───────────────────┴───────────────────┘
+                                                 │
+                                                 ▼
+                                ┌─────────────────────────────────┐
+                                │    Google Gemini 2.5 Flash      │
+                                │  (with 1.5-Flash 503/429 retry) │
+                                └────────────────┬────────────────┘
+                                                 │
+                                                 ▼
+                      ┌────────────────────────────────────────────────────┐
+                      │  Markdown Report + Plotly Chart + Page Citations   │
+                      └────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## ⚡ Key Engineering Features
+## 📊 Verified Benchmark Results (100-Question Annual Report Eval)
 
-### 1. Dual-Layer Semantic Intent Router
-- **Ticker Suffix Fast-Path:** Instant heuristic match for exchange identifiers (`.NS`, `.BSE`, `.BO`) bypassing all API calls in $< 0.01\text{ ms}$.
-- **Vector Space Classification:** Embeds free-form natural language queries and computes cosine similarity against a cached cluster of 36 intent anchors (`new_report`, `follow_up`, `general_query`).
-- **Confidence Gating:** Enforces a similarity threshold of $0.55$. Queries with low confidence or empty context fall through safely to educational general finance QA.
+Evaluated on **100 verified Q&A pairs** across **4 Indian listed-company annual reports (1,376 pages)**:
+- `RIL_AR_2025.pdf` (Reliance Industries FY25 — 146 pages)
+- `AIRTEL_AR_2025.pdf` (Bharti Airtel FY25 — 257 pages)
+- `HDFCBANK_AR_2025.pdf` (HDFC Bank FY25 — 590 pages)
+- `INFY_AR_2026.pdf` (Infosys FY26 — 383 pages)
 
-### 2. Zero-Hallucination Stock Synthesis
-- **Deterministic Ingestion:** Extracts comprehensive multi-point telemetry from `yfinance` across Company Profile, Real-Time Quotes, Financial Ratios (Trailing/Forward P/E, PEG, Price-to-Book, ROE, Debt-to-Equity), Analyst Ratings, and Live News.
-- **Strict Prompt Grounding:** Serializes live metrics into structured JSON and passes them inside triple-backtick markdown blocks to Google Gemini with an explicit mandate: *"Use the following live data exclusively (do not invent numbers)"*.
-- **Stateful Follow-ups:** Caches the retrieved stock JSON in `st.session_state.stock_context`. Follow-up queries (e.g., *"What is its debt-to-equity ratio?"*) re-use the in-memory context directly, eliminating redundant network calls.
+| Metric | Baseline (`pypdf` + Dense-only) | Current (Tables + Hybrid BM25 + Cross-Encoder + Filters) |
+|---|---:|---:|
+| **Top-5 Context Recall@5** | 54.0% | **68.0%** (+14.0%) |
+| **Single-Chunk Recall@5** | 45.0% | **54.0%** (+9.0%) |
+| **Numeric Table Recall@5** (`table_numeric`) | 34.0% | **51.1%** (+17.1%) |
+| **Exact Code / Entity Recall@5** (`exact_entity_or_code`) | 56.5% | **69.6%** (+13.1%) |
+| **Source-Page Recall@5** | N/A | **86.0%** (86/100 pages) |
+| **Out-of-Scope Pre-LLM Refusal** | N/A | **60.0%** (6/10 refused before LLM call) |
 
-### 3. Lightweight In-Memory RAG Engine (`SimpleVectorStore`)
-- **Sentence-Aware Sliding-Window Chunker:** Slices raw PDF text into overlapping windows ($1,000\text{ characters}$ with $200\text{ characters}$ overlap) using reverse lookahead for sentence boundaries (`. `, `? `, `! `, `\n`) to preserve semantic continuity.
-- **Native Vector Store:** Implemented in pure Python without external vector database dependencies (Pinecone/Milvus/ChromaDB).
-- **Exact Dot-Product Cosine Similarity:**
-  $$\text{Cosine Similarity}(u, v) = \frac{\sum_{i=1}^{d} u_i v_i}{\sqrt{\sum_{i=1}^{d} u_i^2} \cdot \sqrt{\sum_{i=1}^{d} v_i^2}}$$
-- **Top-$K$ Grounded Retrieval ($k=3$):** Retrieves the 3 highest-ranking chunks and injects them into a constrained system prompt with a strict negative constraint (*"If the answer cannot be found in the extracts, respond that the document lacks sufficient information"*).
+*(Reproducible via `python -u -m evals.run_eval --mode both --retrieval-only` — full results in [comparison_report.md](evals/results/comparison_report.md).)*
 
-### 4. Enterprise Fault Tolerance & Resilience
-- **Automated Model Circuit-Breaking:** The centralized Gemini API client automatically catches HTTP `503 Service Unavailable` (demand spikes) and HTTP `429 Too Many Requests` (quota rate limits), seamlessly redirecting payloads to a fallback model (`gemini-1.5-flash`).
-- **Cache Pollution Prevention:** In-memory caching (`@st.cache_data(ttl=600)`) raises structured `ValueError` on upstream network failures rather than returning error dictionaries, preventing failed states from polluting the cache.
+---
+
+## ⚡ Key Engineering Highlights
+
+1. **Table-Aware PDF Ingestion (`backend/ingestion.py`):**
+   - Uses **PyMuPDF (`fitz`)** with a fast tabular heuristic (`_looks_tabular`) to extract financial tables as header-preserved **Markdown tables**, keeping row labels aligned with numbers.
+   - Tags every chunk with `company`, `fiscal_year`, `section`, `page_number`, and `chunk_type` (`text` | `table`).
+
+2. **Hybrid Search + Cross-Encoder Reranking (`backend/vector_store.py`):**
+   - **Sparse (`BM25Okapi`):** Financial-aware tokenizer (`tokenize_for_bm25`) normalizes Indian comma notation (`10,71,174` → `1071174`) and preserves codes (`CBM-2001/1`, `115BAA`, `25.17%`).
+   - **Dense (`BAAI/bge-small-en-v1.5` / Gemini):** Vectorized NumPy cosine similarity.
+   - **Reciprocal Rank Fusion (RRF) + Cross-Encoder:** Fuses top-50 dense and BM25 candidates and reranks with `cross-encoder/ms-marco-MiniLM-L-6-v2` to select the top-5 chunks.
+   - **Confidence Refusal & Page Citations:** Queries scoring below the calibrated Cross-Encoder threshold (`2.2`) are refused before calling the LLM; answered queries include inline `[doc_filename, p. X]` citations.
+
+3. **Intent-Based Semantic Router (`backend/llm_service.py`):**
+   - Explicit NSE/BSE tickers (`.NS`, `.BSE`, `.BO`) bypass APIs locally.
+   - Natural-language queries are classified via embedding cosine similarity into `new_report`, `follow_up`, or `general_query`, skipping LLM text generation for routing.
+
+4. **Resilient Market Telemetry (`backend/stock_service.py`):**
+   - `yfinance` calls are wrapped with strict timeouts, `tenacity` exponential backoff retries, and in-memory TTL caching (`backend/cache.py`).
 
 ---
 
@@ -101,100 +108,61 @@ Traditional AI agents fail in finance because general LLMs hallucinate financial
 
 ```bash
 financeagentfinal/
-├── app.py              # Presentation layer: Streamlit UI, responsive styles, state orchestrator
-├── stock_fetcher.py    # Data layer: Ticker normalization, yfinance telemetry fetcher & LRU cache
-├── llm_analyzer.py     # AI & Intelligence layer: SemanticRouter, prompt synthesis, API fallback
-├── rag_processor.py    # Vector search layer: PyPDF extractor, sliding chunker, SimpleVectorStore
-├── benchmark.py        # Offline profiling suite: Router latency, chunking throughput, vector scan
-├── requirements.txt    # Dependency definitions
-├── .env.template       # Environment variable specifications
-└── README.md           # Project documentation & technical specifications
+├── app.py                      # Streamlit UI, sidebar metadata filters, Plotly charts, citations
+├── backend/
+│   ├── config.py               # Centralized Pydantic settings & thresholds
+│   ├── ingestion.py            # PyMuPDF text + Markdown table extraction & metadata chunking
+│   ├── embeddings.py           # Local SentenceTransformer (GPU/CPU) & Gemini REST embeddings
+│   ├── vector_store.py         # Hybrid BM25 + Dense RRF + Cross-Encoder + metadata filtering
+│   ├── llm_service.py          # SemanticRouter, page-cited RAG, refusal guardrail, Gemini retries
+│   ├── stock_service.py        # Hardened yfinance client with timeout, tenacity retries & cache
+│   ├── cache.py                # TTL cache (Redis-ready with in-memory fallback)
+│   └── schemas.py              # Pydantic models for filters, citations, and RAG responses
+├── evals/
+│   ├── annual_reports_eval.json # 100 verified Q&A pairs across 4 annual reports
+│   ├── unanswerable_eval.json   # 10 out-of-scope refusal test queries
+│   ├── validate_eval.py         # Deterministic PDF page ground-truth validator
+│   ├── run_eval.py              # Step 1 vs Step 2 benchmark runner
+│   └── results/                 # Saved JSON & Markdown benchmark reports
+├── tests/                      # 15 pytest unit & retrieval tests
+├── scripts/
+│   └── download_reports.py     # Reproducible downloader for the 4 public annual reports
+├── requirements.txt            # Runtime dependencies
+└── requirements-dev.txt        # Test & evaluation dependencies
 ```
 
 ---
 
-## 🔬 Tech Stack & Architectural Decisions
+## ⚙️ Local Setup & Run
 
-| Layer | Technology | Decision Rationale |
-| :--- | :--- | :--- |
-| **Frontend / Orchestrator** | `Streamlit` | Full-stack reactive Python framework eliminating frontend/backend separation overhead for rapid prototyping; handles state via isolated session state dictionaries. |
-| **Data Ingestion** | `yfinance` | Direct access to consolidated multi-metric NSE/BSE equity telemetry, historical OHLCV data, and current market catalysts without paid subscription barriers. |
-| **LLM Inference** | `Google Gemini 2.5 Flash` | Sub-second generative token latency, large context window support, and high accuracy for complex markdown table synthesis. |
-| **Embeddings** | `gemini-embedding-2` | 768-dimensional dense semantic vectors optimized for semantic search and classification. |
-| **Document Processing** | `pypdf` | Zero-dependency, lightweight in-memory PDF stream parser executing without native C-binding requirements. |
-| **Visualization** | `Plotly Graph Objects` | Hardware-accelerated client-side interactive financial charting (candlesticks, moving averages, volume). |
-
----
-
-## ⚙️ Local Setup & Installation
-
-### Prerequisites
-- Python 3.10 or higher
-- Google Gemini API Key ([Get one at Google AI Studio](https://aistudio.google.com/))
-
-### 1. Clone the Repository
 ```bash
+# 1. Clone & enter repo
 git clone https://github.com/rkesanchay03/financeagentfinal.git
 cd financeagentfinal
-```
 
-### 2. Create and Activate Virtual Environment
-```bash
-# Windows
-python -m venv venv
-.\venv\Scripts\activate
-
-# macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-```bash
+# 2. Install dependencies
 pip install -r requirements.txt
-```
 
-### 4. Configure Environment Variables
-Create a `.env` file in the project root:
-```env
-GEMINI_API_KEY=your_google_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
-```
+# 3. Configure .env
+cp .env.template .env
+# Add your GEMINI_API_KEY inside .env
 
-### 5. Launch the Application
-```bash
+# 4. Launch Streamlit
 streamlit run app.py
 ```
-Open your browser and navigate to `http://localhost:8501`.
 
 ---
 
-## 🧪 Profiling & Benchmarking
-
-The repository includes an offline micro-benchmarking suite to profile core sub-algorithms without running the UI:
+## 🧪 Running Tests & Evals
 
 ```bash
-python benchmark.py
+# Run unit & retrieval test suite (15 tests)
+pytest -v
+
+# Download the 4 public annual reports & validate the 100-question eval set
+python scripts/download_reports.py
+python evals/validate_eval.py
+
+# Run baseline vs hybrid+rerank Recall@5 & refusal benchmark
+python -u -m evals.run_eval --mode both --retrieval-only
 ```
-
-This runs three tests:
-1. **Intent Classification Throughput:** Profiles the heuristic ticker parsing rules against thousands of synthetic queries.
-2. **Chunking Performance:** Measures sliding-window boundary lookahead throughput over large simulated text corpora ($1.5\text{M}+$ characters).
-3. **In-Memory Vector Search Latency:** Times exhaustive dot-product cosine similarity scoring and top-$k$ sorting across $10,000$ 768-dimensional float embeddings in RAM.
-
----
-
-## 🚀 Production Scaling Roadmap (V1 $\rightarrow$ V2)
-
-- [ ] **Decoupled Client-Server:** Replace Streamlit monolith with **FastAPI** ASGI backend and **Next.js** frontend for asynchronous, non-blocking I/O.
-- [ ] **Distributed Cache:** Migrate in-memory `@st.cache_data` to a distributed **Redis cluster** to share normalized stock contexts across auto-scaled worker nodes.
-- [ ] **Vector Index Optimization:** Upgrade `SimpleVectorStore` to **PostgreSQL (`pgvector`)** with **HNSW** (Hierarchical Navigable Small World) indexing for $O(\log N)$ approximate nearest neighbor search.
-- [ ] **Automated Offline Evals:** Integrate **Ragas** to track RAG Triad metrics (*Faithfulness*, *Answer Relevance*, *Context Precision*) across regression runs.
-
----
-
-## 📜 License & Disclaimer
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-*Disclaimer: FinSight AI is an educational project and AI-driven market intelligence demonstration. All generated reports, valuations, and analyses are for informational purposes only and do not constitute certified financial or investment advice.*
